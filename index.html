@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patines Perú — Tienda de patines en Lima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #111;
+    --white: #fff;
+    --gray-light: #f5f5f5;
+    --gray-mid: #888;
+    --teal: #00b89c;
+    --teal-dark: #009e86;
+    --font-display: 'Gilroy', 'Montserrat', sans-serif;
+    --font-body: 'Gilroy', 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--black); background: #fff; overflow-x: hidden; }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { display: block; width: 100%; object-fit: cover; }
+
+  /* ─── BRAND BAR ─── */
+  .brand-bar {
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brand-bar::-webkit-scrollbar { display: none; }
+  .brand-bar a {
+    opacity: 0.48;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .brand-bar a:hover { opacity: 1; }
+  .brand-bar .brand-logo {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-bar .brand-logo svg { width: 100%; height: auto; }
+
+  /* ─── NAVBAR ─── */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e4e4e4;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    height: 64px;
+    gap: 32px;
+  }
+  .nav-logo {
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+  .nav-logo img { height: 40px; width: auto; display: block; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: 1;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #222;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { border-color: var(--black); }
+  .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 12px;
+    min-width: 200px;
+  }
+  .nav-search input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    background: transparent;
+    width: 100%;
+    color: #444;
+  }
+  .nav-search input::placeholder { color: #aaa; font-weight: 400; }
+  .nav-search svg { opacity: 0.5; flex-shrink: 0; }
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .nav-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: background 0.2s;
+  }
+  .nav-icons a:hover { background: #f0f0f0; }
+  .nav-icons svg { opacity: 0.7; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1c2b3a 0%, #0d1117 60%, #1a2a1e 100%);
+  }
+  /* Hero video background */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    filter: contrast(1.05) saturate(0.85);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.5) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 48px 24px;
+  }
+  .hero-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 7.5vw, 92px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 18px;
+    text-shadow: 0 3px 24px rgba(0,0,0,0.5);
+    animation: heroIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-content .subtitle {
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    margin-bottom: 32px;
+    opacity: 0.9;
+    font-style: italic;
+    animation: heroIn 0.8s 0.12s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: rgba(255,255,255,0.5);
+    margin: 0 auto 28px;
+    animation: heroIn 0.8s 0.20s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-cats {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 20px;
+    line-height: 2;
+    animation: heroIn 0.8s 0.28s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-cats a {
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s;
+  }
+  .hero-cats a:hover { color: #fff; }
+  .hero-cats .dot { margin: 0 8px; opacity: 0.35; }
+  .hero-envios {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0;
+    animation: heroIn 0.8s 0.36s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-promo-links {
+    display: none;
+    gap: 8px;
+    font-size: 14px;
+    animation: heroIn 0.8s 0.28s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero-promo-links a {
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .hero-tagline {
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+    animation: heroIn 0.8s 0.36s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-content h1,
+    .hero-content .subtitle,
+    .hero-links,
+    .hero-promo-links,
+    .hero-tagline { animation: none; }
+  }
+
+  /* ─── CATEGORY GRID ─── */
+  /* ─── CATEGORY GRID — estructura exacta de powerslide.com ─── */
+  .category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 16px;
+    background: #fff;
+  }
+  .section_col {
+    width: 25%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .block_link {
+    width: 100%;
+    max-width: 390px;
+    position: relative;
+    display: block;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .block_img {
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+  .block_link:hover .block_img { transform: scale(1.05); }
+  .block_content {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+    background: linear-gradient(to top, #ffffff, rgba(255,255,255,0.27), transparent, transparent);
+  }
+  .text_center { text-align: center; align-items: center; }
+  .block_title {
+    color: #111;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  /* ─── PROMO BANNER CAROUSEL ─── */
+  .banner-carousel {
+    position: relative;
+    overflow: hidden;
+    height: 560px;
+  }
+  .banner-slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.77,0,0.18,1);
+    will-change: transform;
+  }
+  .banner-slide {
+    min-width: 100%;
+    height: 560px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .egg {
+    position: absolute;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    pointer-events: none;
+  }
+  .promo-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 640px;
+    width: 100%;
+    padding: 0 32px;
+  }
+  .promo-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .promo-center h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .promo-center p {
+    font-size: 16px;
+    margin-bottom: 28px;
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+  .promo-deal-text {
+    font-family: var(--font-display);
+    font-size: clamp(70px, 11vw, 120px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+  .btn-shop {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 12px 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    text-decoration: none;
+  }
+  .btn-shop:hover { transform: scale(1.04); opacity: 0.88; }
+
+  /* Slide nav arrows */
+  .banner-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s, transform 0.2s;
+    opacity: 0.7;
+  }
+  .banner-arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.1); }
+  .banner-arrow.prev { left: 20px; }
+  .banner-arrow.next { right: 20px; }
+
+  /* Dot indicators */
+  .banner-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+    z-index: 10;
+  }
+  .banner-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    opacity: 0.4;
+  }
+  .banner-dot.active { opacity: 1; transform: scale(1.3); }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 36px 56px 20px;
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .section-header a {
+    font-size: 13px;
+    color: #555;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ─── PRODUCT CAROUSEL ─── */
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 56px 24px;
+  }
+  .section-header h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111;
+  }
+  .section-header a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--teal);
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+  .section-header a:hover { opacity: 0.7; }
+
+  /* ─── CAROUSEL ─── */
+  .carousel-wrap {
+    position: relative;
+    padding: 0 56px;
+  }
+  .carousel-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  /* Spacer al final para que el último card no quede cortado al hacer scroll */
+  .carousel-track::after {
+    content: '';
+    flex: 0 0 40px;
+  }
+
+  /* ─── PRODUCT CARD ─── */
+  .product-card {
+    flex: 0 0 calc(25% - 12px);
+    min-width: 220px;
+    scroll-snap-align: start;
+    cursor: pointer;
+    position: relative;
+  }
+  .product-card-img {
+    background: #fff;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .product-card:hover .product-card-img img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    background: #111;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    z-index: 1;
+  }
+  .product-badge.badge-hot { background: var(--teal); }
+  .product-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+  .product-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .product-card .price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.02em;
+  }
+  .product-card .price-old {
+    font-size: 13px;
+    font-weight: 400;
+    color: #999;
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+
+  /* ─── CAROUSEL BUTTONS ─── */
+  .carousel-btn {
+    position: absolute;
+    top: calc(37.5% - 20px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .carousel-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(0,0,0,0.2); }
+  .carousel-btn.prev { left: 6px; }
+  .carousel-btn.next { right: 6px; }
+
+  /* ─── SEGMENT BANNER ─── */
+  .segment-banner {
+    position: relative;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  .segment-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1574791439049-3527b9a4c8d4?w=1400&q=80') center/cover no-repeat;
+    opacity: 0.45;
+    filter: grayscale(20%);
+  }
+  .segment-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+  }
+  .segment-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 72px 48px;
+  }
+  .segment-content {
+    color: #fff;
+    flex: 1;
+  }
+  .segment-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 900;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .segment-content .seg-sub {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .segment-content p {
+    font-size: 15px;
+    opacity: 0.8;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .btn-outline-white {
+    display: inline-block;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 32px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline-white:hover { background: #fff; color: #111; }
+
+  /* ─── PROTECTION SECTION ─── */
+  .protection-section { background: #fff; padding-bottom: 16px; }
+
+  /* ─── EXPLORE ─── */
+  .explore-section { padding: 0 32px 40px; }
+  .explore-section .section-header { padding-left: 0; padding-right: 0; }
+  .explore-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .explore-card {
+    cursor: pointer;
+    text-align: center;
+  }
+  .explore-card-img {
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: #ddd;
+    margin-bottom: 10px;
+  }
+  .explore-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .explore-card:hover .explore-card-img img { transform: scale(1.04); }
+  .explore-card h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-section {
+    padding: 48px 38px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    background: #fff;
+  }
+  .about-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 16px;
+    grid-column: 1 / -1;
+  }
+  .about-title span { font-weight: 400; }
+  .about-subtitle {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    grid-column: 1 / -1;
+  }
+  .about-section p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #444;
+  }
+
+  /* ─── FOOTER ─── */
+  /* ─── FOOTER ─── */
+  footer {
+    background: #fafafa;
+    border-top: 1px solid #ebebeb;
+    padding: 56px 48px 0;
+    color: #333;
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 260px 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+  .footer-brand img { height: 36px; width: auto; margin-bottom: 14px; display: block; }
+  .footer-brand p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .footer-brand .footer-email {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 18px;
+  }
+  .footer-social-row { display: flex; gap: 8px; }
+  .footer-social-row a {
+    width: 32px; height: 32px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #555;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .footer-social-row a:hover { border-color: var(--teal); color: var(--teal); }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111;
+    margin-bottom: 18px;
+  }
+  .footer-col ul { display: flex; flex-direction: column; gap: 11px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: #666;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--teal); }
+
+  /* Footer bottom bar */
+  .footer-bottom {
+    border-top: 1px solid #e8e8e8;
+    padding: 18px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom span { font-size: 12px; color: #999; }
+  .footer-payments { display: flex; gap: 6px; }
+  .footer-payments span {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #555;
+  }
+  .footer-legal-links { display: flex; gap: 16px; }
+  .footer-legal-links a { font-size: 12px; color: #999; transition: color 0.2s; }
+  .footer-legal-links a:hover { color: #111; }
+
+  /* ─── REWARDS BUTTON ─── */
+  .rewards-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 200;
+    background: var(--teal);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .rewards-btn:hover { background: var(--teal-dark); }
+
+  /* ─── CHAT BTN ─── */
+  .chat-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    transition: background 0.2s;
+  }
+  .chat-btn:hover { background: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<!-- ── BRAND BAR ── -->
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <a href="#" class="nav-logo" aria-label="Patines Perú">
+    <img src="logo_patines.png" alt="Patines Perú">
+  </a>
+  <div class="nav-icons" style="margin-left:auto;">
+    <a href="#" aria-label="Wishlist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </a>
+    <a href="#" aria-label="Account">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </a>
+    <a href="#" aria-label="Cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" id="heroVideo">
+    <source src="video-patines-hero.webm" type="video/webm">
+    <source src="video-patines-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Patines Perú</h1>
+    <p class="subtitle">Muévete diferente.</p>
+    <div class="hero-divider"></div>
+    <p class="hero-cats">
+      <a href="#">Urbanos</a><span class="dot">·</span>
+      <a href="#">Agresivos</a><span class="dot">·</span>
+      <a href="#">Clásicos</a><span class="dot">·</span>
+      <a href="#">Velocidad</a><span class="dot">·</span>
+      <a href="#">Niños</a><span class="dot">·</span>
+      <a href="#">Ruedas</a><span class="dot">·</span>
+      <a href="#">Repuestos</a>
+    </p>
+    <p class="hero-envios">La tienda más completa del Perú &nbsp;—&nbsp; Envíos a todo el país</p>
+  </div>
+</section>
+
+<!-- ── CATEGORY GRID ── -->
+<section style="background:#fff; padding-top:60px; padding-bottom:60px;">
+  <div class="category-grid dynamic_blocks blocks_4">
+    <!-- Fila 1 -->
+    <div class="section_col column_1">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patines-urbanos.png" alt="Urbanos" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Urbanos</p></div>
+      </a>
+    </div>
+    <div class="section_col column_2">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patines-clasico.png" alt="Clásicos" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Clásicos</p></div>
+      </a>
+    </div>
+    <div class="section_col column_3">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patines-agresivos.png" alt="Agresivos" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Agresivos</p></div>
+      </a>
+    </div>
+    <div class="section_col column_4">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patines-ni;os.png" alt="Niños" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Niños</p></div>
+      </a>
+    </div>
+    <!-- Fila 2 -->
+    <div class="section_col column_1">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/accesorios.png" alt="Accesorios" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Accesorios</p></div>
+      </a>
+    </div>
+    <div class="section_col column_2">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patin-freestyle.png" alt="Freestyle" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Freestyle</p></div>
+      </a>
+    </div>
+    <div class="section_col column_3">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/patines-rapidos.png" alt="Velocidad" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Velocidad</p></div>
+      </a>
+    </div>
+    <div class="section_col column_4">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/roller.png" alt="Roller" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Roller</p></div>
+      </a>
+    </div>
+    <!-- Fila 3 -->
+    <div class="section_col column_1">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/repuestos.png" alt="Repuestos" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Repuestos</p></div>
+      </a>
+    </div>
+    <div class="section_col column_2">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/scuter.png" alt="Scooters" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Scooters</p></div>
+      </a>
+    </div>
+    <div class="section_col column_3">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/%20proteccion.png" alt="Protecciones" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Protecciones</p></div>
+      </a>
+    </div>
+    <div class="section_col column_4">
+      <a href="#" class="block_link">
+        <img src="categoria-foto-patines/tabla.png" alt="Tabla" class="block_img">
+        <div class="block_content text_center"><p class="block_title">Tabla</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROMO BANNER CAROUSEL ── -->
+<section class="banner-carousel" id="bannerCarousel">
+  <div class="banner-slides" id="bannerSlides">
+
+    <!-- Slide 1 -->
+    <div class="banner-slide" style="background:#111;">
+      <img src="flayers/ECLIPSE_BANNER_01.webp" alt="Eclipse Banner" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="banner-slide" style="background:#111;">
+      <img src="flayers/IQON_JARO_POSTER.webp" alt="IQON Jaro" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="banner-slide" style="background:#111;">
+      <img src="flayers/PL_Phantom_Black80_desktop.webp" alt="Powerslide Phantom Black 80" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    </div>
+
+  </div>
+
+  <!-- Flechas -->
+  <button class="banner-arrow prev" id="bannerPrev" style="background:rgba(255,255,255,0.85);" aria-label="Anterior">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="banner-arrow next" id="bannerNext" style="background:rgba(255,255,255,0.85);" aria-label="Siguiente">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="banner-dots" id="bannerDots">
+    <button class="banner-dot active" style="background:#fff;" data-index="0"></button>
+    <button class="banner-dot" style="background:#fff;" data-index="1"></button>
+    <button class="banner-dot" style="background:#fff;" data-index="2"></button>
+  </div>
+</section>
+
+<!-- ── MÁS VENDIDOS CAROUSEL ── -->
+<section style="padding-top:56px; padding-bottom:40px; background:#f7f7f7;">
+  <div class="section-header">
+    <h2>Más Vendidos</h2>
+    <a href="#">Ver todo</a>
+  </div>
+  <div class="carousel-wrap">
+    <button class="carousel-btn prev" data-target="vendidos" aria-label="Anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="carousel-track" id="vendidos">
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <span class="product-badge badge-hot">Más vendido</span>
+          <img src="productos/fe-x5f-shadow-pink.webp" alt="Flying Eagle X5F Shadow Pink">
+        </div>
+        <p class="product-brand">Flying Eagle</p>
+        <h3>X5F Shadow Pink</h3>
+        <p class="price">S/ 890</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <span class="product-badge">Nuevo</span>
+          <img src="productos/fe-x5f-shadow-black.webp" alt="Flying Eagle X5F Shadow Black">
+        </div>
+        <p class="product-brand">Flying Eagle</p>
+        <h3>X5F Shadow Black</h3>
+        <p class="price">S/ 890</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="productos/rollerblade-cyclone.png" alt="Rollerblade Cyclone">
+        </div>
+        <p class="product-brand">Rollerblade</p>
+        <h3>Cyclone Urban</h3>
+        <p class="price">S/ 750 <span class="price-old">S/ 890</span></p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="productos/powerslide-jet-lavender.png" alt="Powerslide JET Lavender">
+        </div>
+        <p class="product-brand">Powerslide</p>
+        <h3>JET Lavender Combo</h3>
+        <p class="price">S/ 1,200</p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <span class="product-badge badge-hot">Oferta</span>
+          <img src="productos/fe-f4-raven-blackfire.png" alt="Flying Eagle F4 Raven BlackFire">
+        </div>
+        <p class="product-brand">Flying Eagle</p>
+        <h3>F4 Raven BlackFire</h3>
+        <p class="price">S/ 980 <span class="price-old">S/ 1,150</span></p>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="productos/master-urban-black.png" alt="Master Urban Black">
+        </div>
+        <p class="product-brand">Master</p>
+        <h3>Urban Black Combo</h3>
+        <p class="price">S/ 480</p>
+      </div>
+
+    </div>
+    <button class="carousel-btn next" data-target="vendidos" aria-label="Siguiente">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ── URBAN SEGMENT BANNER + NEWSLETTER ── -->
+<section class="segment-banner">
+  <div class="segment-banner-overlay"></div>
+  <div style="position:relative;z-index:2;text-align:center;color:#fff;max-width:560px;padding:72px 24px;">
+    <div style="width:52px;height:52px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </div>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:900;margin-bottom:12px;line-height:1.1;letter-spacing:-0.02em;">
+      Únete a nuestra <em style="font-style:italic;color:var(--teal);">comunidad</em>
+    </h2>
+    <p style="font-size:15px;opacity:0.75;margin-bottom:32px;line-height:1.6;">
+      Suscríbete y obtén <strong style="color:#fff;opacity:1;">10% de descuento</strong> en tu primer pedido.<br>Novedades, ofertas y guías de patinaje.
+    </p>
+    <form style="display:flex;gap:8px;max-width:460px;margin:0 auto;" onsubmit="return false;">
+      <input type="email" placeholder="Tu correo electrónico" style="
+        flex:1;
+        border:1px solid rgba(255,255,255,0.25);
+        border-radius:8px;
+        padding:13px 18px;
+        font-size:14px;
+        font-family:var(--font-body);
+        background:rgba(255,255,255,0.1);
+        color:#fff;
+        outline:none;
+      " onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='rgba(255,255,255,0.25)'">
+      <button type="submit" style="
+        background:var(--teal);
+        color:#fff;
+        border:none;
+        border-radius:8px;
+        padding:13px 24px;
+        font-size:13px;
+        font-weight:700;
+        letter-spacing:0.06em;
+        text-transform:uppercase;
+        cursor:pointer;
+        white-space:nowrap;
+        font-family:var(--font-body);
+        transition:background 0.2s;
+      " onmouseover="this.style.background='var(--teal-dark)'" onmouseout="this.style.background='var(--teal)'">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-main">
+
+    <!-- Brand col -->
+    <div class="footer-brand">
+      <img src="logo_patines.png" alt="Patines Perú">
+      <p>La tienda de patines más completa del Perú.</p>
+      <p class="footer-email">contacto@patinesperu.com</p>
+      <div class="footer-social-row">
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">fb</a>
+        <a href="#" aria-label="TikTok">tk</a>
+        <a href="#" aria-label="WhatsApp">wp</a>
+      </div>
+    </div>
+
+    <!-- Col 1 -->
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <ul>
+        <li><a href="#">Patines Urbanos</a></li>
+        <li><a href="#">Patines Clásicos</a></li>
+        <li><a href="#">Patines Agresivos</a></li>
+        <li><a href="#">Patines Niños</a></li>
+        <li><a href="#">Protecciones</a></li>
+        <li><a href="#">Outlet</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 2 -->
+    <div class="footer-col">
+      <h4>Atención al cliente</h4>
+      <ul>
+        <li><a href="#">Cómo comprar</a></li>
+        <li><a href="#">Guía de tallas</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Info de envíos</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Contáctanos</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3 -->
+    <div class="footer-col">
+      <h4>Nosotros</h4>
+      <ul>
+        <li><a href="#">Quiénes somos</a></li>
+        <li><a href="#">Nuestras marcas</a></li>
+        <li><a href="#">Aprende a patinar</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Libro de reclamaciones</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <span>© 2026 Patines Perú. Todos los derechos reservados.</span>
+    <div class="footer-payments">
+      <span>Visa</span>
+      <span>Mastercard</span>
+      <span>Yape</span>
+      <span>Plin</span>
+      <span>BCP</span>
+      <span>Interbank</span>
+    </div>
+    <div class="footer-legal-links">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Política de envíos</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING BUTTONS ── -->
+<div class="chat-btn">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</div>
+
+<script>
+  // ── Hero video: saltar los primeros 2 segundos (inicio negro) ──
+  const heroVideo = document.getElementById('heroVideo');
+  heroVideo.addEventListener('loadedmetadata', () => {
+    heroVideo.currentTime = 2;
+  });
+
+  // Navbar shadow on scroll
+  const navbar = document.querySelector('.navbar');
+  const onScroll = () => {
+    navbar.style.boxShadow = window.scrollY > 8 ? '0 2px 16px rgba(0,0,0,0.10)' : 'none';
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ── Banner Carousel ──
+  const bannerSlides = document.getElementById('bannerSlides');
+  const bannerDots = document.querySelectorAll('.banner-dot');
+  let bannerIndex = 0;
+  let bannerTimer;
+
+  function goBanner(index) {
+    const total = bannerDots.length;
+    bannerIndex = (index + total) % total;
+    bannerSlides.style.transform = `translateX(-${bannerIndex * 100}%)`;
+    bannerDots.forEach((d, i) => d.classList.toggle('active', i === bannerIndex));
+  }
+
+  function startBannerTimer() {
+    clearInterval(bannerTimer);
+    bannerTimer = setInterval(() => goBanner(bannerIndex + 1), 5000);
+  }
+
+  document.getElementById('bannerPrev').addEventListener('click', () => { goBanner(bannerIndex - 1); startBannerTimer(); });
+  document.getElementById('bannerNext').addEventListener('click', () => { goBanner(bannerIndex + 1); startBannerTimer(); });
+  bannerDots.forEach(dot => dot.addEventListener('click', () => { goBanner(+dot.dataset.index); startBannerTimer(); }));
+  document.getElementById('bannerCarousel').addEventListener('mouseenter', () => clearInterval(bannerTimer));
+  document.getElementById('bannerCarousel').addEventListener('mouseleave', startBannerTimer);
+  startBannerTimer();
+
+  // Carousel buttons
+  document.querySelectorAll('.carousel-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const track = targetId ? document.getElementById(targetId) : btn.closest('.carousel-wrap').querySelector('.carousel-track');
+      if (!track) return;
+      const cardWidth = track.querySelector('.product-card')?.offsetWidth + 16 || 280;
+      const dir = btn.classList.contains('prev') ? -1 : 1;
+      track.scrollBy({ left: dir * cardWidth * 2, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
